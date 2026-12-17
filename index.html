@@ -795,7 +795,7 @@
             </div>
 
             <!-- Vùng tải lên Tài liệu (chỉ hiện khi chọn tab Tài liệu) -->
-            <div id="documentUploadPanel" class="hidden surface-card rounded-2xl p-4">
+            <div id="documentUploadPanel" class="surface-card rounded-2xl p-4 hidden">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
@@ -1026,10 +1026,13 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
-                            <div class="flex items-center gap-1.5">
-                                <input type="password" id="syncKeyInput" autocomplete="off" placeholder="Đặt Mã đồng bộ bí mật (VD: minh-cnc-9988)" class="w-56 sm:w-64 px-3 py-1.5 rounded-xl text-xs input-field mono-font">
+                            <form id="cloudSyncForm" autocomplete="on" onsubmit="event.preventDefault(); pullGlossaryFromCloud();" class="flex items-center gap-1.5">
+                                <input type="text" name="username" value="TechTrans-Sync" autocomplete="username" aria-hidden="true" tabindex="-1" class="sr-only">
+                                <input type="password" id="syncKeyInput" name="password" autocomplete="current-password" placeholder="Cụm từ dễ nhớ ≥ 10 ký tự hoặc bấm Tạo mã" class="w-56 sm:w-64 px-3 py-1.5 rounded-xl text-xs input-field mono-font">
                                 <button type="button" id="toggleSyncKeyBtn" onclick="toggleSyncKeyVisibility()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold btn-secondary cursor-pointer">Hiện</button>
-                            </div>
+                                <button type="button" onclick="generateStrongSyncKey()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold btn-secondary cursor-pointer" title="Sinh mã ngẫu nhiên &gt; 80-bit entropy">Tạo mã</button>
+                                <button type="button" onclick="copySyncKey()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold btn-secondary cursor-pointer" title="Sao chép Mã đồng bộ">Sao chép</button>
+                            </form>
                             <button type="button" id="cloudPushBtn" onclick="pushGlossaryToCloud()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold btn-secondary cursor-pointer">
                                 <svg class="w-3.5 h-3.5 accent-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
                                 <span>Đẩy lên</span>
@@ -1212,7 +1215,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
             <div class="flex items-center justify-between pb-3 border-b shrink-0" style="border-color: var(--border-subtle);">
                 <div>
                     <h3 class="text-base font-bold">Kiểm Định Tự Động 50 Vòng &amp; Nhật Ký Hệ Thống</h3>
-                    <p id="qaSummaryLine" class="text-xs font-medium mt-0.5" style="color: var(--success);">Lần #1 • 14:10:50 • Đạt 50/50 vòng (23.1 ms)</p>
+                    <p id="qaSummaryLine" class="text-xs font-medium mt-0.5" style="color: var(--success);">Lần #1 • 14:47:28 • Đạt 50/50 vòng (23.4 ms)</p>
                 </div>
                 <button type="button" onclick="closeModal('qaModal')" class="p-1.5 rounded-lg btn-secondary cursor-pointer">✕</button>
             </div>
@@ -1297,6 +1300,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         const STORAGE_KEY_GLOSSARY = 'techtrans_pro_glossary_v6';
         const STORAGE_KEY_VERIFIED_MODEL = 'techtrans_pro_gemini_verified_model_v6';
         const STORAGE_KEY_SYNC_KEY = 'techtrans_pro_sync_key_v6';
+        const STORAGE_KEY_SYNC_VERIFIED = 'techtrans_pro_sync_verified_hashes_v6';
         const FIREBASE_PROJECT_ID = 'techtrans-6ef80';
         const FIRESTORE_COLLECTION = 'techtrans_sync';
         const MAX_CACHE_ENTRIES = 80;
@@ -2887,6 +2891,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             const enc = new TextEncoder();
             const hashBuf = await crypto.subtle.digest('SHA-256', enc.encode(`techtrans_doc::${syncKey}`));
             const syncHash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            const ownerBuf = await crypto.subtle.digest('SHA-256', enc.encode(`techtrans_owner::${syncKey}`));
+            const ownerHash = Array.from(new Uint8Array(ownerBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
             const keyMaterial = await crypto.subtle.importKey(
                 'raw',
                 enc.encode(syncKey),
@@ -2906,32 +2912,80 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 false,
                 ['encrypt', 'decrypt']
             );
-            return { syncHash, aesKey };
+            return { syncHash, ownerHash, aesKey };
+        }
+        function getVerifiedSyncHashes() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SYNC_VERIFIED);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
         }
 
-        async function encryptGlossaryPayload(items, aesKey) {
-            const iv = crypto.getRandomValues(new Uint8Array(12));
-            const encoded = new TextEncoder().encode(JSON.stringify(items));
-            const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded);
-            return {
-                payload: bytesToBase64(new Uint8Array(cipherBuf)),
-                iv: bytesToBase64(iv)
-            };
+        function markSyncHashVerified(syncHash) {
+            if (!syncHash) return;
+            const list = getVerifiedSyncHashes();
+            if (!list.includes(syncHash)) {
+                list.push(syncHash);
+                try { localStorage.setItem(STORAGE_KEY_SYNC_VERIFIED, JSON.stringify(list.slice(-20))); } catch (e) {}
+            }
         }
 
-        async function decryptGlossaryPayload(payloadB64, ivB64, aesKey) {
-            const iv = base64ToBytes(ivB64);
-            const cipher = base64ToBytes(payloadB64);
-            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, cipher);
-            const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
-            if (!Array.isArray(parsed)) throw new Error('Dữ liệu giải mã không hợp lệ.');
-            return parsed;
+        function isWeakSyncKey(val) {
+            const lower = String(val || '').toLowerCase();
+            if (lower.length < 10) return true;
+            if (/^(.)\1+$/.test(lower)) return true;
+            const weakList = ['1234567890', '0123456789', 'qwertyuiop', 'abcdefghij', 'password12', 'techtrans1'];
+            return weakList.includes(lower);
         }
 
-        function getSyncKeyValue() {
+        function generateStrongSyncKey() {
+            const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            const random = new Uint8Array(16);
+            crypto.getRandomValues(random);
+            const parts = [];
+            for (let g = 0; g < 4; g++) {
+                let seg = '';
+                for (let i = 0; i < 4; i++) {
+                    seg += alphabet[random[g * 4 + i] % alphabet.length];
+                }
+                parts.push(seg);
+            }
+            const generated = `TT-${parts.join('-')}`;
+            const input = document.getElementById('syncKeyInput');
+            if (input) {
+                input.value = generated;
+                input.type = 'text';
+            }
+            const btn = document.getElementById('toggleSyncKeyBtn');
+            if (btn) btn.textContent = 'Ẩn';
+            try { localStorage.setItem(STORAGE_KEY_SYNC_KEY, generated); } catch (e) {}
+            setCloudSyncStatus('Đã tạo mã ngẫu nhiên an toàn (>80-bit entropy). Hãy bấm "Sao chép" hoặc "Đẩy lên" để lưu vào Mật khẩu.', 'success');
+            showToast('Đã tạo Mã đồng bộ an toàn!', 'success');
+        }
+
+        function copySyncKey() {
+            const val = String(document.getElementById('syncKeyInput')?.value || '').trim();
+            if (!val) {
+                showToast('Chưa có Mã đồng bộ để sao chép.', 'warning');
+                return;
+            }
+            if (copyTextSafe(val)) showToast('Đã sao chép Mã đồng bộ vào bộ nhớ tạm!', 'success');
+            else showToast('Không thể sao chép tự động trên trình duyệt này.', 'error');
+        }
+
+        function getSyncKeyValue(requireStrong = true) {
             const input = document.getElementById('syncKeyInput');
             const val = String(input?.value || '').trim();
-            if (val.length < 4) {
+            if (requireStrong && isWeakSyncKey(val)) {
+                showToast('Mã đồng bộ cần tối thiểu 10 ký tự khó đoán (hoặc bấm nút "Tạo mã").', 'warning');
+                setCloudSyncStatus('Mã quá ngắn hoặc dễ đoán. Hãy nhập cụm từ ≥ 10 ký tự hoặc bấm "Tạo mã".', 'warning');
+                input?.focus();
+                return '';
+            }
+            if (!requireStrong && val.length < 4) {
                 showToast('Mã đồng bộ bí mật cần tối thiểu 4 ký tự.', 'warning');
                 input?.focus();
                 return '';
@@ -2969,27 +3023,44 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         }
 
         async function pushGlossaryToCloud() {
-            const syncKey = getSyncKeyValue();
+            const syncKey = getSyncKeyValue(true);
             if (!syncKey) return;
             const pushBtn = document.getElementById('cloudPushBtn');
             const pullBtn = document.getElementById('cloudPullBtn');
             if (pushBtn) pushBtn.disabled = true;
             if (pullBtn) pullBtn.disabled = true;
-            setCloudSyncStatus('Đang mã hóa AES-GCM & đẩy lên Firebase...', 'muted');
+            setCloudSyncStatus('Đang kiểm tra xung đột mã & mã hóa AES-GCM...', 'muted');
 
             try {
                 if (!window.crypto?.subtle) throw new Error('Trình duyệt không hỗ trợ Web Crypto (cần HTTPS hoặc localhost).');
-                const { syncHash, aesKey } = await deriveSyncCrypto(syncKey);
+                const { syncHash, ownerHash, aesKey } = await deriveSyncCrypto(syncKey);
+                const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(syncHash)}`;
+
+                // Lớp bảo vệ chống ghi đè: nếu tài liệu đã tồn tại trên Firebase nhưng thiết bị này chưa xác nhận sở hữu thì chặn lại
+                const verifiedHashes = getVerifiedSyncHashes();
+                if (!verifiedHashes.includes(syncHash)) {
+                    const checkResp = await fetchWithTimeout(docUrl, { method: 'GET' }, 12000);
+                    if (checkResp.ok) {
+                        setCloudSyncStatus('⚠ Mã này đã có dữ liệu trên đám mây! Hãy bấm "Kéo về" nếu đúng là sổ tay của bạn, hoặc bấm "Tạo mã" mới để tránh ghi đè.', 'warning');
+                        showToast('Phát hiện mã đã tồn tại trên đám mây — đã tạm chặn ghi đè!', 'warning');
+                        return;
+                    }
+                    if (checkResp.status !== 404) {
+                        const errCheck = await checkResp.json().catch(() => ({}));
+                        throw new Error(errCheck?.error?.message || `HTTP ${checkResp.status}`);
+                    }
+                }
+
                 const { payload, iv } = await encryptGlossaryPayload(glossaryItems, aesKey);
-                const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(syncHash)}`;
                 const body = {
                     fields: {
                         payload: { stringValue: payload },
                         iv: { stringValue: iv },
+                        ownerHash: { stringValue: ownerHash },
                         updatedAt: { integerValue: String(Date.now()) }
                     }
                 };
-                const resp = await fetchWithTimeout(url, {
+                const resp = await fetchWithTimeout(docUrl, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(body)
@@ -2999,6 +3070,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                     const errJson = await resp.json().catch(() => ({}));
                     throw new Error(errJson?.error?.message || `HTTP ${resp.status}`);
                 }
+                markSyncHashVerified(syncHash);
                 const ts = new Date().toTimeString().slice(0, 8);
                 setCloudSyncStatus(`✓ Đã mã hóa & đẩy ${glossaryItems.length} thuật ngữ lên đám mây lúc ${ts}.`, 'success');
                 showToast(`Đã đẩy ${glossaryItems.length} thuật ngữ lên đám mây (E2EE)!`, 'success');
@@ -3012,7 +3084,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         }
 
         async function pullGlossaryFromCloud() {
-            const syncKey = getSyncKeyValue();
+            const syncKey = getSyncKeyValue(false);
             if (!syncKey) return;
             const pushBtn = document.getElementById('cloudPushBtn');
             const pullBtn = document.getElementById('cloudPullBtn');
@@ -3042,6 +3114,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 if (!payload || !iv) throw new Error('Gói dữ liệu trên đám mây thiếu trường payload/iv.');
 
                 const remoteItems = await decryptGlossaryPayload(payload, iv, aesKey);
+                markSyncHashVerified(syncHash);
                 let added = 0;
                 remoteItems.forEach((raw, idx) => {
                     if (!raw || !raw.term || !raw.meaning) return;
