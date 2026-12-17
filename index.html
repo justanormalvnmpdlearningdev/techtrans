@@ -4,6 +4,7 @@
 
 
 
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechTrans Pro v6.7 — Trạm Phiên Dịch &amp; Thuật Ngữ Kỹ Thuật</title>
@@ -644,7 +645,7 @@
                 <div class="leading-tight truncate">
                     <div class="flex items-center gap-1.5">
                         <span class="font-extrabold text-sm sm:text-base tracking-tight">TechTrans <span style="color: var(--accent);">Pro</span></span>
-                        <span id="appVersionBadge" class="px-1.5 py-0.5 text-[10px] font-bold rounded-md mono-font" style="background: var(--accent-soft); color: var(--accent);">v6.7</span>
+                        <span id="appVersionBadge" data-app-version="" class="px-1.5 py-0.5 text-[10px] font-bold rounded-md mono-font" style="background: var(--accent-soft); color: var(--accent);">v6.7</span>
                     </div>
                     <p class="text-[11px] hidden sm:block truncate" style="color: var(--text-muted);">Trạm Phiên Dịch &amp; Thuật Ngữ Kỹ Thuật</p>
                 </div>
@@ -735,7 +736,7 @@
                             <svg class="w-4 h-4 shrink-0 text-purple-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <div class="min-w-0">
                                 <div class="font-semibold">SOP Triển khai &amp; Tải index.html</div>
-                                <div class="text-[11px] truncate" style="color: var(--text-muted);">Xuất tệp độc lập sạch lỗi (v6.7)</div>
+                                <div class="text-[11px] truncate" style="color: var(--text-muted);">Xuất tệp độc lập sạch lỗi (<span data-app-version="">v6.7</span>)</div>
                             </div>
                         </button>
                     </div>
@@ -794,7 +795,7 @@
             </div>
 
             <!-- Vùng tải lên Tài liệu (chỉ hiện khi chọn tab Tài liệu) -->
-            <div id="documentUploadPanel" class="surface-card rounded-2xl p-4 hidden">
+            <div id="documentUploadPanel" class="hidden surface-card rounded-2xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
@@ -813,7 +814,7 @@
             </div>
 
             <!-- Vùng tải lên Hình ảnh OCR (chỉ hiện khi chọn tab Hình ảnh OCR) -->
-            <div id="ocrUploadPanel" class="surface-card rounded-2xl p-4 hidden">
+            <div id="ocrUploadPanel" class="hidden surface-card rounded-2xl p-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
@@ -1011,6 +1012,37 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
                     <button type="button" onclick="addGlossaryTermFromForm()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">+ Thêm thuật ngữ</button>
                 </div>
 
+                <!-- Đồng bộ Đám mây Riêng tư (Firebase Firestore + Mã hóa đầu cuối E2EE AES-GCM) -->
+                <div class="p-3 rounded-xl elevated-box space-y-2.5">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold" style="color: var(--accent);">Đồng bộ Đám mây Riêng tư (E2EE • Sync Key)</div>
+                                <p class="text-[11px]" style="color: var(--text-muted);">Nhập cùng 1 Mã bí mật trên iPhone &amp; máy tính. Dữ liệu được mã hóa AES-GCM 256-bit trước khi lên Firebase (<code>techtrans-6ef80</code>).</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="flex items-center gap-1.5">
+                                <input type="password" id="syncKeyInput" autocomplete="off" placeholder="Đặt Mã đồng bộ bí mật (VD: minh-cnc-9988)" class="w-56 sm:w-64 px-3 py-1.5 rounded-xl text-xs input-field mono-font">
+                                <button type="button" id="toggleSyncKeyBtn" onclick="toggleSyncKeyVisibility()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold btn-secondary cursor-pointer">Hiện</button>
+                            </div>
+                            <button type="button" id="cloudPushBtn" onclick="pushGlossaryToCloud()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold btn-secondary cursor-pointer">
+                                <svg class="w-3.5 h-3.5 accent-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                                <span>Đẩy lên</span>
+                            </button>
+                            <button type="button" id="cloudPullBtn" onclick="pullGlossaryFromCloud()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold btn-primary cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                <span>Kéo về</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="cloudSyncStatusText" class="text-[11px]" style="color: var(--text-muted);">Chưa đồng bộ trong phiên này.</div>
+                </div>
+
                 <!-- Tìm kiếm & Lọc -->
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <input type="text" id="glossarySearchInput" oninput="renderGlossaryList()" placeholder="Tìm kiếm thuật ngữ, phiên âm hoặc nghĩa..." class="flex-1 px-3.5 py-2 rounded-xl text-xs input-field">
@@ -1152,14 +1184,14 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         <div class="w-full max-w-xl rounded-2xl surface-card p-5 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
                 <div>
-                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (v6.7)</h3>
+                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (<span data-app-version="">v6.7</span>)</h3>
                     <p class="text-xs" style="color: var(--text-muted);">Đóng gói 1 tệp duy nhất sạch mã Preview, không lộ API Key.</p>
                 </div>
                 <button type="button" onclick="closeModal('sopModal')" class="p-1.5 rounded-lg btn-secondary cursor-pointer">✕</button>
             </div>
 
             <ol class="list-decimal list-inside space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
-                <li>Bấm nút <strong>Tải xuống index.html (v6.7)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
+                <li>Bấm nút <strong>Tải xuống index.html (<span data-app-version="">v6.7</span>)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
                 <li>Mở trực tiếp bằng Chrome/Edge/Safari trên máy tính (<code>file://</code>) hoặc tải lên GitHub Pages / Vercel.</li>
                 <li>Mở <strong>Hệ thống → Cấu hình API</strong>, dán mã khóa và bấm <strong>Kiểm tra kết nối</strong> để tự động dò mô hình tối ưu nhất.</li>
                 <li>Hệ thống tự cô lập lỗi khởi chạy và tự đánh thức phiên làm việc khi bạn quay lại tab mà không cần tải lại trang.</li>
@@ -1167,7 +1199,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
 
             <div class="flex justify-end gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
                 <button type="button" onclick="closeModal('sopModal')" class="px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary cursor-pointer">Đóng</button>
-                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (v6.7)</button>
+                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (<span data-app-version="">v6.7</span>)</button>
             </div>
         </div>
     </div>
@@ -1180,7 +1212,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
             <div class="flex items-center justify-between pb-3 border-b shrink-0" style="border-color: var(--border-subtle);">
                 <div>
                     <h3 class="text-base font-bold">Kiểm Định Tự Động 50 Vòng &amp; Nhật Ký Hệ Thống</h3>
-                    <p id="qaSummaryLine" class="text-xs font-medium mt-0.5" style="color: var(--success);">Lần #1 • 11:37:33 • Đạt 50/50 vòng (20.1 ms)</p>
+                    <p id="qaSummaryLine" class="text-xs font-medium mt-0.5" style="color: var(--success);">Lần #1 • 14:10:50 • Đạt 50/50 vòng (23.1 ms)</p>
                 </div>
                 <button type="button" onclick="closeModal('qaModal')" class="p-1.5 rounded-lg btn-secondary cursor-pointer">✕</button>
             </div>
@@ -1201,14 +1233,14 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         <div class="w-full max-w-lg rounded-2xl surface-card p-5 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
                 <div>
-                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (v6.6)</h3>
+                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (<span data-app-version="">v6.7</span>)</h3>
                     <p class="text-xs" style="color: var(--text-muted);">Đóng gói 1 tệp duy nhất sạch mã Preview, không lộ API Key.</p>
                 </div>
                 <button type="button" onclick="closeModal('sopModal')" class="p-1.5 rounded-lg btn-secondary cursor-pointer">✕</button>
             </div>
 
             <ol class="list-decimal list-inside space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
-                <li>Bấm nút <strong>Tải xuống index.html (v6.6)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
+                <li>Bấm nút <strong>Tải xuống index.html (<span data-app-version="">v6.7</span>)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
                 <li>Mở trực tiếp bằng Chrome/Edge/Safari trên máy tính (<code>file://</code>) hoặc tải lên GitHub Pages / Vercel.</li>
                 <li>Mở <strong>Hệ thống → Cấu hình API</strong>, dán mã khóa và bấm <strong>Kiểm tra kết nối</strong> để tự động dò mô hình tối ưu nhất.</li>
                 <li>Hệ thống tự cô lập lỗi khởi chạy và tự đánh thức phiên làm việc khi bạn quay lại tab mà không cần tải lại trang.</li>
@@ -1216,7 +1248,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
 
             <div class="flex justify-end gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
                 <button type="button" onclick="closeModal('sopModal')" class="px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary cursor-pointer">Đóng</button>
-                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (v6.6)</button>
+                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (<span data-app-version="">v6.7</span>)</button>
             </div>
         </div>
     </div>
@@ -1264,6 +1296,9 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         const STORAGE_KEY_THEME = 'techtrans_pro_theme_v6';
         const STORAGE_KEY_GLOSSARY = 'techtrans_pro_glossary_v6';
         const STORAGE_KEY_VERIFIED_MODEL = 'techtrans_pro_gemini_verified_model_v6';
+        const STORAGE_KEY_SYNC_KEY = 'techtrans_pro_sync_key_v6';
+        const FIREBASE_PROJECT_ID = 'techtrans-6ef80';
+        const FIRESTORE_COLLECTION = 'techtrans_sync';
         const MAX_CACHE_ENTRIES = 80;
         const MODAL_IDS = ['apiModal', 'routerModal', 'qaModal', 'sopModal', 'lexicalModal'];
 
@@ -2833,6 +2868,211 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         }
 
         // =====================================================================
+        // 9B. ĐỒNG BỘ ĐÁM MÂY RIÊNG TƯ (FIREBASE FIRESTORE + E2EE AES-GCM)
+        // =====================================================================
+        function bytesToBase64(bytes) {
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+            return btoa(binary);
+        }
+
+        function base64ToBytes(b64) {
+            const binary = atob(b64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return bytes;
+        }
+
+        async function deriveSyncCrypto(syncKey) {
+            const enc = new TextEncoder();
+            const hashBuf = await crypto.subtle.digest('SHA-256', enc.encode(`techtrans_doc::${syncKey}`));
+            const syncHash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, '0')).join('');
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw',
+                enc.encode(syncKey),
+                { name: 'PBKDF2' },
+                false,
+                ['deriveKey']
+            );
+            const aesKey = await crypto.subtle.deriveKey(
+                {
+                    name: 'PBKDF2',
+                    salt: enc.encode('techtrans_pro_e2ee_salt_v1'),
+                    iterations: 100000,
+                    hash: 'SHA-256'
+                },
+                keyMaterial,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+            return { syncHash, aesKey };
+        }
+
+        async function encryptGlossaryPayload(items, aesKey) {
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const encoded = new TextEncoder().encode(JSON.stringify(items));
+            const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, encoded);
+            return {
+                payload: bytesToBase64(new Uint8Array(cipherBuf)),
+                iv: bytesToBase64(iv)
+            };
+        }
+
+        async function decryptGlossaryPayload(payloadB64, ivB64, aesKey) {
+            const iv = base64ToBytes(ivB64);
+            const cipher = base64ToBytes(payloadB64);
+            const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, aesKey, cipher);
+            const parsed = JSON.parse(new TextDecoder().decode(plainBuf));
+            if (!Array.isArray(parsed)) throw new Error('Dữ liệu giải mã không hợp lệ.');
+            return parsed;
+        }
+
+        function getSyncKeyValue() {
+            const input = document.getElementById('syncKeyInput');
+            const val = String(input?.value || '').trim();
+            if (val.length < 4) {
+                showToast('Mã đồng bộ bí mật cần tối thiểu 4 ký tự.', 'warning');
+                input?.focus();
+                return '';
+            }
+            try { localStorage.setItem(STORAGE_KEY_SYNC_KEY, val); } catch (e) {}
+            return val;
+        }
+
+        function loadSyncKeyFromStorage() {
+            const input = document.getElementById('syncKeyInput');
+            if (!input) return;
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_SYNC_KEY);
+                if (saved) input.value = saved;
+            } catch (e) {}
+        }
+
+        function toggleSyncKeyVisibility() {
+            const input = document.getElementById('syncKeyInput');
+            const btn = document.getElementById('toggleSyncKeyBtn');
+            if (!input) return;
+            const reveal = input.type === 'password';
+            input.type = reveal ? 'text' : 'password';
+            if (btn) btn.textContent = reveal ? 'Ẩn' : 'Hiện';
+        }
+
+        function setCloudSyncStatus(msg, tone = 'muted') {
+            const el = document.getElementById('cloudSyncStatusText');
+            if (!el) return;
+            el.textContent = msg;
+            if (tone === 'success') el.style.color = 'var(--tone-success)';
+            else if (tone === 'warning') el.style.color = 'var(--tone-warning)';
+            else if (tone === 'error') el.style.color = 'var(--tone-danger)';
+            else el.style.color = 'var(--text-muted)';
+        }
+
+        async function pushGlossaryToCloud() {
+            const syncKey = getSyncKeyValue();
+            if (!syncKey) return;
+            const pushBtn = document.getElementById('cloudPushBtn');
+            const pullBtn = document.getElementById('cloudPullBtn');
+            if (pushBtn) pushBtn.disabled = true;
+            if (pullBtn) pullBtn.disabled = true;
+            setCloudSyncStatus('Đang mã hóa AES-GCM & đẩy lên Firebase...', 'muted');
+
+            try {
+                if (!window.crypto?.subtle) throw new Error('Trình duyệt không hỗ trợ Web Crypto (cần HTTPS hoặc localhost).');
+                const { syncHash, aesKey } = await deriveSyncCrypto(syncKey);
+                const { payload, iv } = await encryptGlossaryPayload(glossaryItems, aesKey);
+                const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(syncHash)}`;
+                const body = {
+                    fields: {
+                        payload: { stringValue: payload },
+                        iv: { stringValue: iv },
+                        updatedAt: { integerValue: String(Date.now()) }
+                    }
+                };
+                const resp = await fetchWithTimeout(url, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                }, 15000);
+
+                if (!resp.ok) {
+                    const errJson = await resp.json().catch(() => ({}));
+                    throw new Error(errJson?.error?.message || `HTTP ${resp.status}`);
+                }
+                const ts = new Date().toTimeString().slice(0, 8);
+                setCloudSyncStatus(`✓ Đã mã hóa & đẩy ${glossaryItems.length} thuật ngữ lên đám mây lúc ${ts}.`, 'success');
+                showToast(`Đã đẩy ${glossaryItems.length} thuật ngữ lên đám mây (E2EE)!`, 'success');
+            } catch (err) {
+                setCloudSyncStatus(`✕ Đẩy lên thất bại: ${err.message}`, 'error');
+                showToast(`Lỗi đồng bộ đám mây: ${err.message}`, 'error');
+            } finally {
+                if (pushBtn) pushBtn.disabled = false;
+                if (pullBtn) pullBtn.disabled = false;
+            }
+        }
+
+        async function pullGlossaryFromCloud() {
+            const syncKey = getSyncKeyValue();
+            if (!syncKey) return;
+            const pushBtn = document.getElementById('cloudPushBtn');
+            const pullBtn = document.getElementById('cloudPullBtn');
+            if (pushBtn) pushBtn.disabled = true;
+            if (pullBtn) pullBtn.disabled = true;
+            setCloudSyncStatus('Đang tải & giải mã Sổ Tay từ Firebase...', 'muted');
+
+            try {
+                if (!window.crypto?.subtle) throw new Error('Trình duyệt không hỗ trợ Web Crypto (cần HTTPS hoặc localhost).');
+                const { syncHash, aesKey } = await deriveSyncCrypto(syncKey);
+                const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_PROJECT_ID)}/databases/(default)/documents/${FIRESTORE_COLLECTION}/${encodeURIComponent(syncHash)}`;
+                const resp = await fetchWithTimeout(url, { method: 'GET' }, 15000);
+
+                if (resp.status === 404) {
+                    setCloudSyncStatus('Chưa có bản sao lưu nào với Mã đồng bộ này. Hãy bấm "Đẩy lên" trước.', 'warning');
+                    showToast('Không tìm thấy dữ liệu trên đám mây cho Mã này.', 'warning');
+                    return;
+                }
+                if (!resp.ok) {
+                    const errJson = await resp.json().catch(() => ({}));
+                    throw new Error(errJson?.error?.message || `HTTP ${resp.status}`);
+                }
+
+                const doc = await resp.json();
+                const payload = doc?.fields?.payload?.stringValue || '';
+                const iv = doc?.fields?.iv?.stringValue || '';
+                if (!payload || !iv) throw new Error('Gói dữ liệu trên đám mây thiếu trường payload/iv.');
+
+                const remoteItems = await decryptGlossaryPayload(payload, iv, aesKey);
+                let added = 0;
+                remoteItems.forEach((raw, idx) => {
+                    if (!raw || !raw.term || !raw.meaning) return;
+                    const cleanTerm = String(raw.term).trim();
+                    if (!glossaryItems.some(it => it.term.toLowerCase() === cleanTerm.toLowerCase())) {
+                        glossaryItems.unshift({
+                            id: raw.id || ('cloud_' + Date.now() + '_' + idx),
+                            term: cleanTerm,
+                            phonetic: String(raw.phonetic || '').trim(),
+                            meaning: String(raw.meaning).trim(),
+                            domain: String(raw.domain || 'general'),
+                            note: String(raw.note || '').trim()
+                        });
+                        added++;
+                    }
+                });
+                saveGlossaryToStorage();
+                renderGlossaryList();
+                const ts = new Date().toTimeString().slice(0, 8);
+                setCloudSyncStatus(`✓ Đã giải mã & gộp thành công (+${added} từ mới, tổng ${glossaryItems.length} từ) lúc ${ts}.`, 'success');
+                showToast(`Đã đồng bộ Sổ Tay: thêm ${added} từ mới!`, 'success');
+            } catch (err) {
+                setCloudSyncStatus(`✕ Kéo về thất bại: ${err.message}`, 'error');
+                showToast(`Lỗi kéo dữ liệu: ${err.message}`, 'error');
+            } finally {
+                if (pushBtn) pushBtn.disabled = false;
+                if (pullBtn) pullBtn.disabled = false;
+            }
+        }
+
+        // =====================================================================
         // 10. PHÒNG LUYỆN TẬP PHẢN XẠ (TẠM DỪNG THÔNG MINH & KHÔNG TRÙNG ĐÁP ÁN)
         // =====================================================================
         function getPracticeDurationByDifficulty(level) {
@@ -3456,7 +3696,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             });
 
             // Xóa trắng ô nhập liệu tạm & không bao giờ mang theo API Key
-            ['apiKeyInput', 'apiModelOverride', 'apiBaseUrlInput', 'sourceInput', 'newTermInput', 'newPhoneticInput', 'newMeaningInput', 'newNoteInput', 'glossarySearchInput'].forEach(id => {
+            ['apiKeyInput', 'apiModelOverride', 'apiBaseUrlInput', 'sourceInput', 'newTermInput', 'newPhoneticInput', 'newMeaningInput', 'newNoteInput', 'glossarySearchInput', 'syncKeyInput'].forEach(id => {
                 const el = clone.querySelector(`#${id}`);
                 if (el) {
                     el.value = '';
@@ -3464,8 +3704,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                     if (el.tagName === 'TEXTAREA') el.textContent = '';
                 }
             });
-
-            // Khôi phục trạng thái mặc định cho các vùng hiển thị runtime
+            const syncStatusEl = clone.querySelector('#cloudSyncStatusText');
+            if (syncStatusEl) syncStatusEl.textContent = 'Chưa đồng bộ trong phiên này.';
             const tgtOut = clone.querySelector('#targetOutput');
             if (tgtOut) {
                 tgtOut.dataset.empty = '1';
@@ -3684,6 +3924,13 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             if (appBooted) return;
             appBooted = true;
 
+            safeBootStep('VERSION_SYNC', () => {
+                document.title = `TechTrans Pro ${APP_VERSION} — Trạm Phiên Dịch & Thuật Ngữ Kỹ Thuật`;
+                document.querySelectorAll('[data-app-version]').forEach(el => {
+                    el.textContent = APP_VERSION;
+                });
+            });
+
             safeBootStep('THEME', () => {
                 let savedTheme = 'light';
                 try { savedTheme = localStorage.getItem(STORAGE_KEY_THEME) || 'light'; } catch (e) {}
@@ -3692,6 +3939,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
 
             safeBootStep('API_CONFIG', () => loadApiConfigFromStorage());
             safeBootStep('GLOSSARY', () => loadGlossaryFromStorage());
+            safeBootStep('SYNC_KEY', () => loadSyncKeyFromStorage());
             safeBootStep('SPEECH', () => setSpeechRate(1.0));
             safeBootStep('CONTEXT_MENU', () => setupContextMenuListeners());
 
