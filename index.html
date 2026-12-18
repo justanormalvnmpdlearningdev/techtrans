@@ -7,7 +7,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TechTrans Pro v6.7 — Trạm Phiên Dịch &amp; Thuật Ngữ Kỹ Thuật</title>
+    <title>TechTrans Pro v6.8 — Trạm Phiên Dịch &amp; Thuật Ngữ Kỹ Thuật</title>
 
     <!-- Tailwind CSS CDN -->
     <script data-techtrans="1" src="https://cdn.tailwindcss.com"></script>
@@ -515,7 +515,7 @@
                 <div class="leading-tight truncate">
                     <div class="flex items-center gap-1.5">
                         <span class="font-extrabold text-sm sm:text-base tracking-tight">TechTrans <span style="color: var(--accent);">Pro</span></span>
-                        <span id="appVersionBadge" data-app-version="" class="px-1.5 py-0.5 text-[10px] font-bold rounded-md mono-font" style="background: var(--accent-soft); color: var(--accent);">v6.7</span>
+                        <span id="appVersionBadge" data-app-version="" class="px-1.5 py-0.5 text-[10px] font-bold rounded-md mono-font" style="background: var(--accent-soft); color: var(--accent);">v6.8</span>
                     </div>
                     <p class="text-[11px] hidden sm:block truncate" style="color: var(--text-muted);">Trạm Phiên Dịch &amp; Thuật Ngữ Kỹ Thuật</p>
                 </div>
@@ -605,7 +605,7 @@
                             <svg class="w-4 h-4 shrink-0 text-purple-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <div class="min-w-0">
                                 <div class="font-semibold">SOP Triển khai &amp; Tải index.html</div>
-                                <div class="text-[11px] truncate" style="color: var(--text-muted);">Xuất tệp độc lập sạch lỗi (<span data-app-version="">v6.7</span>)</div>
+                                <div class="text-[11px] truncate" style="color: var(--text-muted);">Xuất tệp độc lập sạch lỗi (<span data-app-version="">v6.8</span>)</div>
                             </div>
                         </button>
                     </div>
@@ -915,6 +915,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
                         <option value="manufacturing">Sản xuất / Ép ghép</option>
                         <option value="cnc">Cơ khí / CNC</option>
                         <option value="office">Công sở / Email</option>
+                        <option value="software">CNTT / Phần mềm</option>
                         <option value="general">Tổng hợp</option>
                     </select>
                 </div>
@@ -1132,14 +1133,14 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         <div class="w-full max-w-lg rounded-2xl surface-card p-5 space-y-4">
             <div class="flex items-center justify-between pb-3 border-b" style="border-color: var(--border-subtle);">
                 <div>
-                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (<span data-app-version="">v6.7</span>)</h3>
+                    <h3 class="text-base font-bold">SOP Triển Khai &amp; Xuất Tệp Độc Lập (<span data-app-version="">v6.8</span>)</h3>
                     <p class="text-xs" style="color: var(--text-muted);">Đóng gói 1 tệp duy nhất sạch mã Preview, không lộ API Key.</p>
                 </div>
                 <button type="button" onclick="closeModal('sopModal')" class="p-1.5 rounded-lg btn-secondary cursor-pointer">✕</button>
             </div>
 
             <ol class="list-decimal list-inside space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);">
-                <li>Bấm nút <strong>Tải xuống index.html (<span data-app-version="">v6.7</span>)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
+                <li>Bấm nút <strong>Tải xuống index.html (<span data-app-version="">v6.8</span>)</strong> bên dưới để xuất tệp sạch hoàn toàn.</li>
                 <li>Mở trực tiếp bằng Chrome/Edge/Safari trên máy tính (<code>file://</code>) hoặc tải lên GitHub Pages / Vercel.</li>
                 <li>Mở <strong>Hệ thống → Cấu hình API</strong>, dán mã khóa và bấm <strong>Kiểm tra kết nối</strong> để tự động dò mô hình tối ưu nhất.</li>
                 <li>Hệ thống tự cô lập lỗi khởi chạy và tự đánh thức phiên làm việc khi bạn quay lại tab mà không cần tải lại trang.</li>
@@ -1147,7 +1148,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
 
             <div class="flex justify-end gap-2 pt-3 border-t" style="border-color: var(--border-subtle);">
                 <button type="button" onclick="closeModal('sopModal')" class="px-3.5 py-2 rounded-xl text-xs font-medium btn-secondary cursor-pointer">Đóng</button>
-                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (<span data-app-version="">v6.7</span>)</button>
+                <button type="button" onclick="downloadCleanIndexHtml()" class="px-4 py-2 rounded-xl text-xs font-bold btn-primary cursor-pointer">Tải xuống index.html (<span data-app-version="">v6.8</span>)</button>
             </div>
         </div>
     </div>
@@ -1187,7 +1188,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         // =====================================================================
         // 1. HẰNG SỐ, CẤU HÌNH ĐA NHÀ CUNG CẤP & DỮ LIỆU KHỞI TẠO
         // =====================================================================
-        const APP_VERSION = 'v6.7';
+        const APP_VERSION = 'v6.8';
         const STORAGE_KEY_API = 'techtrans_pro_api_config_v6';
         const STORAGE_KEY_THEME = 'techtrans_pro_theme_v6';
         const STORAGE_KEY_GLOSSARY = 'techtrans_pro_glossary_v6';
@@ -1242,6 +1243,16 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
             { id: 'term_5', term: 'workpiece', phonetic: '/ˈwɜːrkpiːs/', meaning: 'Phôi chi tiết đang gia công (工件)', domain: 'cnc', note: 'Phôi được gá kẹp trực tiếp trên bàn máy CNC.' },
             { id: 'term_6', term: 'oversee', phonetic: '/ˌoʊvərˈsiː/', meaning: 'Giám sát bao quát, điều phối tổng thể', domain: 'office', note: 'Khác với monitor (chỉ theo dõi thông số kỹ thuật).' }
         ];
+
+        const DOMAIN_LABELS = {
+            auto: 'tự nhận diện theo ngữ cảnh văn bản',
+            manufacturing: 'Sản xuất / Lamination / SMT',
+            cnc: 'Cơ khí / CNC / Khuôn mẫu',
+            office: 'Công sở / Hành chính / Email',
+            software: 'CNTT / Phần mềm / Hệ thống',
+            general: 'Giao tiếp tổng quát'
+        };
+        const GLOSSARY_DOMAINS = ['manufacturing', 'cnc', 'office', 'software', 'general'];
 
         const SAMPLE_TEXTS = {
             zh_tech: '热压成型后若不及时进行冷压定型，激活胶在冷却前容易发生回弹，导致最终复合后的Logo轮廓不够清晰。',
@@ -1386,7 +1397,18 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
             }, 3400);
         }
 
-        function copyTextSafe(text) {
+        async function copyTextSafe(text) {
+            const value = String(text || '');
+            try {
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(value);
+                    return true;
+                }
+            } catch (e) { /* chuyển sang cách dự phòng bên dưới */ }
+            return legacyCopyText(value);
+        }
+
+        function legacyCopyText(text) {
             const ta = document.createElement('textarea');
             ta.value = String(text || '');
             ta.setAttribute('readonly', '');
@@ -1429,6 +1451,55 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
                 try { return JSON.parse(sliced); } catch (e2) {}
             }
             return null;
+        }
+
+
+        function coerceText(v) {
+            if (typeof v === 'string') return v;
+            if (Array.isArray(v)) return v.map(coerceText).filter(Boolean).join('\n');
+            if (v && typeof v === 'object') return Object.values(v).map(coerceText).filter(Boolean).join('\n');
+            return v == null ? '' : String(v);
+        }
+
+        // Chia văn bản thành các đoạn <= maxChars (và <= maxEncoded ký tự sau khi mã hóa URL), ưu tiên cắt tại hết câu / xuống dòng.
+        function splitTextIntoChunks(text, maxChars, maxEncoded) {
+            const src = String(text == null ? '' : text);
+            const fits = (str) => {
+                if (str.length > maxChars) return false;
+                try { return encodeURIComponent(str).length <= maxEncoded; } catch (e) { return str.length <= maxChars; }
+            };
+            const sentences = [];
+            let buf = '';
+            for (let i = 0; i < src.length; i++) {
+                const ch = src[i];
+                buf += ch;
+                const next = src[i + 1];
+                const isEnd = ch === '\n' || '。！？!?；;'.includes(ch) || (ch === '.' && (next === undefined || /\s/.test(next)));
+                if (isEnd) { sentences.push(buf); buf = ''; }
+            }
+            if (buf) sentences.push(buf);
+            const chunks = [];
+            let cur = '';
+            const flush = () => { if (cur) { chunks.push(cur); cur = ''; } };
+            for (const sent of sentences) {
+                if (fits(cur + sent)) { cur += sent; continue; }
+                flush();
+                if (fits(sent)) { cur = sent; continue; }
+                let part = '';
+                for (const ch of sent) {
+                    if (!fits(part + ch)) { chunks.push(part); part = ''; }
+                    part += ch;
+                }
+                cur = part;
+            }
+            flush();
+            return chunks;
+        }
+
+        function decodeHtmlEntities(str) {
+            const ta = document.createElement('textarea');
+            ta.innerHTML = String(str == null ? '' : str);
+            return ta.value;
         }
 
         function isAnyModalOpen() {
@@ -1889,7 +1960,9 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
             candidates = [...new Set(candidates.filter(Boolean))];
 
             let lastErr = null;
+            const deadline = Date.now() + 50000;
             for (const modelName of candidates.slice(0, 4)) {
+                if (Date.now() > deadline) break;
                 const url = `${base}/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiConfig.apiKey)}`;
                 const body = {
                     contents: [{ parts: [{ text: prompt }] }],
@@ -1976,7 +2049,7 @@ Mẹo: Bôi đen bất kỳ từ/cụm nào rồi nhấp CHUỘT PHẢI để Tr
         async function callAiStructured(text, srcLang, tgtLang, domain, tier, signal) {
             const langMap = { auto: 'Tự động phát hiện', zh: 'Tiếng Trung', en: 'Tiếng Anh', vi: 'Tiếng Việt' };
             const prompt = `Bạn là chuyên gia biên dịch kỹ thuật cao cấp (Sản xuất, CNC, Cơ khí, Công sở).
-Hãy dịch văn bản sau từ [${langMap[srcLang] || srcLang}] sang [${langMap[tgtLang] || tgtLang}] trong lĩnh vực [${domain}].
+Hãy dịch văn bản sau từ [${langMap[srcLang] || srcLang}] sang [${langMap[tgtLang] || tgtLang}] trong lĩnh vực [${DOMAIN_LABELS[domain] || domain}].
 Văn bản gốc:
 """
 ${text}
@@ -1994,22 +2067,63 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 : callOpenAiCompatible(prompt, tier, signal);
         }
 
+
+        // Văn bản dài được chia đoạn để không bị cắt cụt JSON (đặc biệt với DeepSeek/OpenAI có giới hạn đầu ra).
+        async function callAiStructuredSmart(text, srcLang, tgtLang, domain, tier, signal, onProgress) {
+            const LIMIT = 3500;
+            if (text.length <= LIMIT) return callAiStructured(text, srcLang, tgtLang, domain, tier, signal);
+            const chunks = splitTextIntoChunks(text, LIMIT, 1e9).filter(c => c.trim());
+            if (chunks.length > 20) throw new Error(`Văn bản quá dài (${text.length} ký tự). Hãy chia nhỏ dưới ${20 * LIMIT} ký tự.`);
+            const parts = [];
+            for (let i = 0; i < chunks.length; i++) {
+                if (onProgress) onProgress(i + 1, chunks.length);
+                parts.push(await callAiStructured(chunks[i].trim(), srcLang, tgtLang, domain, tier, signal));
+            }
+            const dedupe = (key, field) => {
+                const seen = new Set(), out = [];
+                parts.forEach(p => (Array.isArray(p.parsed?.[field]) ? p.parsed[field] : []).forEach(it => {
+                    const k = String((it && typeof it === 'object' ? it[key] : it) || '').trim().toLowerCase();
+                    if (k && !seen.has(k)) { seen.add(k); out.push(it); }
+                }));
+                return out.slice(0, 12);
+            };
+            let translation = '';
+            parts.forEach((p, i) => {
+                const piece = coerceText(p.parsed?.translation).trim();
+                if (!piece) return;
+                translation += (translation ? (/\n\s*$/.test(chunks[i - 1] || '') ? '\n' : ' ') : '') + piece;
+            });
+            return {
+                parsed: {
+                    translation,
+                    verification: coerceText(parts[0].parsed?.verification),
+                    specialized: dedupe('term', 'specialized'),
+                    synonyms: dedupe('term', 'synonyms'),
+                    confusable: dedupe('pair', 'confusable')
+                },
+                engineLabel: `${parts[0].engineLabel} • ${chunks.length} đoạn`
+            };
+        }
+
         // =====================================================================
         // 6. DỰ PHÒNG WEB MIỄN PHÍ & KẾT XUẤT 3 THẺ PHÂN TÍCH
         // =====================================================================
-        async function translateViaFreeWebFallback(text, srcLang, tgtLang, signal) {
-            const resolvedSrc = srcLang === 'auto' ? detectLanguageCode(text) : srcLang;
-            const sl = srcLang === 'auto' ? 'auto' : (srcLang === 'zh' ? 'zh-CN' : srcLang);
-            const tl = tgtLang === 'zh' ? 'zh-CN' : tgtLang;
+        const MYMEMORY_ERROR_RE = /^(QUERY LENGTH LIMIT|MYMEMORY WARNING|PLEASE SELECT TWO DISTINCT|INVALID|NO QUERY SPECIFIED)/i;
+
+        async function translateChunkViaWeb(chunk, sl, tl, resolvedSrc, signal) {
+            const lead = (chunk.match(/^\s*/) || [''])[0];
+            const trail = chunk.trim() ? (chunk.match(/\s*$/) || [''])[0] : '';
+            const q = chunk.trim();
+            if (!q) return chunk;
 
             try {
-                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(text)}`;
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(q)}`;
                 const resp = await fetchWithTimeout(url, { method: 'GET' }, 10000, signal);
                 if (resp.ok) {
                     const data = await resp.json();
                     if (Array.isArray(data?.[0])) {
                         const joined = data[0].map(seg => seg?.[0] || '').join('').trim();
-                        if (joined) return joined;
+                        if (joined) return lead + joined + trail;
                     }
                 }
             } catch (e) { if (e.name === 'AbortError') throw e; }
@@ -2017,16 +2131,48 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             try {
                 const mmSrc = resolvedSrc === 'zh' ? 'zh-CN' : resolvedSrc;
                 if (mmSrc !== tl) {
-                    const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=${encodeURIComponent(`${mmSrc}|${tl}`)}`;
-                    const resp = await fetchWithTimeout(mmUrl, { method: 'GET' }, 10000, signal);
-                    if (resp.ok) {
-                        const translated = (await resp.json())?.responseData?.translatedText;
-                        if (translated && translated.trim()) return translated.trim();
+                    const subChunks = splitTextIntoChunks(q, 450, 4000);
+                    const outParts = [];
+                    for (const sub of subChunks) {
+                        if (!sub.trim()) { outParts.push(sub); continue; }
+                        const subLead = (sub.match(/^\s*/) || [''])[0], subTrail = (sub.match(/\s*$/) || [''])[0];
+                        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(sub.trim())}&langpair=${encodeURIComponent(`${mmSrc}|${tl}`)}`;
+                        const resp = await fetchWithTimeout(mmUrl, { method: 'GET' }, 10000, signal);
+                        if (!resp.ok) return null;
+                        const translated = String((await resp.json())?.responseData?.translatedText || '').trim();
+                        if (!translated || MYMEMORY_ERROR_RE.test(translated)) return null;
+                        outParts.push(subLead + decodeHtmlEntities(translated) + subTrail);
                     }
+                    return lead + outParts.join('').trim() + trail;
                 }
             } catch (e) { if (e.name === 'AbortError') throw e; }
+            return null;
+        }
 
-            return `[Chế độ ngoại tuyến] ${text}`;
+        async function translateViaFreeWebFallback(text, srcLang, tgtLang, signal, onProgress) {
+            const resolvedSrc = srcLang === 'auto' ? detectLanguageCode(text) : srcLang;
+            const sl = srcLang === 'auto' ? 'auto' : (srcLang === 'zh' ? 'zh-CN' : srcLang);
+            const tl = tgtLang === 'zh' ? 'zh-CN' : tgtLang;
+            const chunks = splitTextIntoChunks(text, 1200, 3000);
+            if (chunks.length === 0) return `[Chế độ ngoại tuyến] ${text}`;
+
+            const results = new Array(chunks.length);
+            let done = 0, failed = 0, cursor = 0;
+            const worker = async () => {
+                while (cursor < chunks.length) {
+                    const idx = cursor++;
+                    const piece = chunks[idx];
+                    const translated = await translateChunkViaWeb(piece, sl, tl, resolvedSrc, signal);
+                    if (translated === null) { failed++; results[idx] = piece; } else results[idx] = translated;
+                    done++;
+                    if (onProgress && chunks.length > 1) onProgress(done, chunks.length);
+                }
+            };
+            await Promise.all(Array.from({ length: Math.min(3, chunks.length) }, worker));
+
+            if (failed === chunks.length) return `[Chế độ ngoại tuyến] ${text}`;
+            const joined = results.join('').trim();
+            return failed > 0 ? `[Dịch một phần] ${joined}` : joined;
         }
 
         function buildOfflineAnalysis(sourceText, translationText) {
@@ -2057,9 +2203,12 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             const specEl = document.getElementById('analysisSpecialized');
             const synEl = document.getElementById('analysisSynonyms');
             const confEl = document.getElementById('analysisConfusable');
-            const specList = Array.isArray(data?.specialized) ? data.specialized : [];
-            const synList = Array.isArray(data?.synonyms) ? data.synonyms : [];
-            const confList = Array.isArray(data?.confusable) ? data.confusable : [];
+            const asObjList = (arr, key) => (Array.isArray(arr) ? arr : [])
+                .map(x => (x && typeof x === 'object') ? x : { [key]: coerceText(x) })
+                .filter(x => Object.values(x).some(v => coerceText(v).trim()));
+            const specList = asObjList(data?.specialized, 'term');
+            const synList = asObjList(data?.synonyms, 'term');
+            const confList = asObjList(data?.confusable, 'pair');
 
             specEl.innerHTML = specList.length ? specList.map((item, idx) => `
                 <div class="p-2.5 rounded-xl elevated-box space-y-1">
@@ -2102,12 +2251,13 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
 
         function applyTranslationResult(result, engineLabel, verificationMsg) {
             const targetEl = document.getElementById('targetOutput');
-            targetEl.textContent = result.translation || '';
-            targetEl.dataset.empty = result.translation ? '0' : '1';
+            const translationText = coerceText(result.translation);
+            targetEl.textContent = translationText;
+            targetEl.dataset.empty = translationText ? '0' : '1';
             document.getElementById('engineUsedBadge').textContent = engineLabel;
             document.getElementById('verificationText').innerHTML = verificationMsg;
             renderStructuredAnalysis(result);
-            lastTranslationRecord = { source: document.getElementById('sourceInput').value.trim(), translation: result.translation || '', engine: engineLabel };
+            lastTranslationRecord = { source: document.getElementById('sourceInput').value.trim(), translation: translationText, engine: engineLabel };
         }
 
         async function executeTranslation() {
@@ -2132,38 +2282,46 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 const cached = translationCache.get(cacheKey);
                 cacheHitCount++;
                 cacheSavedTokens += Math.max(80, Math.round(text.length * 1.4));
+                setTranslatingState(false);
                 applyTranslationResult(cached.result, 'Tầng 0 • Cache (0 Token)', cached.verificationHtml);
                 return showToast('Trả kết quả tức thì từ bộ nhớ đệm (0 Token)!', 'success');
             }
 
             setTranslatingState(true);
+            const reportProgress = (done, total) => {
+                if (reqId !== activeTranslationReqId) return;
+                const label = document.getElementById('translateBtnText');
+                if (label) label.textContent = `Đang dịch ${done}/${total} đoạn...`;
+            };
             try {
                 let finalResult, engineLabel, verificationHtml, allowCaching = true;
                 if (apiConfig.apiKey) {
                     try {
-                        const aiResp = await callAiStructured(text, srcLang, tgtLang, domain, routing.tier, controller.signal);
+                        const aiResp = await callAiStructuredSmart(text, srcLang, tgtLang, domain, routing.tier, controller.signal, reportProgress);
                         finalResult = aiResp.parsed;
+                        finalResult.translation = coerceText(finalResult.translation);
+                        if (!finalResult.translation.trim()) throw new Error('Mô hình trả về bản dịch rỗng.');
                         engineLabel = aiResp.engineLabel;
-                        verificationHtml = `<strong>✓ Kiểm chứng AI (${escapeHtml(engineLabel)}):</strong> ${escapeHtml(finalResult.verification || 'Bản dịch đã tối ưu đúng ngữ cảnh chuyên ngành.')}`;
+                        verificationHtml = `<strong>✓ Kiểm chứng AI (${escapeHtml(engineLabel)}):</strong> ${escapeHtml(coerceText(finalResult.verification) || 'Bản dịch đã tối ưu đúng ngữ cảnh chuyên ngành.')}`;
                         TelemetrySystem.record('INFO', 'Translate', 'AI_OK', `${engineLabel} (${routing.score}/100)`);
                     } catch (apiErr) {
                         if (apiErr.name === 'AbortError') return;
                         allowCaching = false;
                         TelemetrySystem.record('WARN', 'Translate', 'AI_FALLBACK', apiErr.message);
-                        const fallbackText = await translateViaFreeWebFallback(text, srcLang, tgtLang, controller.signal);
+                        const fallbackText = await translateViaFreeWebFallback(text, srcLang, tgtLang, controller.signal, reportProgress);
                         finalResult = { translation: fallbackText, ...buildOfflineAnalysis(text, fallbackText) };
                         engineLabel = 'Dự phòng Web (Tự động)';
                         verificationHtml = `<span class="text-tone-warning font-semibold">⚠ Gọi ${escapeHtml(API_PROVIDERS[apiConfig.provider]?.name || 'API')} chưa thành công (${escapeHtml(apiErr.message.slice(0, 140))})</span> nên hệ thống tự chuyển sang <strong>Dự phòng Web</strong>.`;
                     }
                 } else {
-                    const fallbackText = await translateViaFreeWebFallback(text, srcLang, tgtLang, controller.signal);
+                    const fallbackText = await translateViaFreeWebFallback(text, srcLang, tgtLang, controller.signal, reportProgress);
                     finalResult = { translation: fallbackText, ...buildOfflineAnalysis(text, fallbackText) };
                     engineLabel = 'Dự phòng Web (Miễn phí)';
                     verificationHtml = `<strong>ℹ Đang chạy Dự phòng Web (không dùng API Key).</strong> Router đo độ phức tạp <strong>${routing.score}/100</strong> — gắn API Key để mở khóa suy luận Tầng ${routing.tier}.`;
                 }
 
                 if (reqId !== activeTranslationReqId) return;
-                if (allowCaching && !String(finalResult.translation || '').startsWith('[Chế độ ngoại tuyến]')) {
+                if (allowCaching && !/^\[(Chế độ ngoại tuyến|Dịch một phần)\]/.test(String(finalResult.translation || ''))) {
                     setCacheEntry(cacheKey, { result: finalResult, verificationHtml });
                 }
                 applyTranslationResult(finalResult, engineLabel, verificationHtml);
@@ -2191,7 +2349,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             const targetEl = document.getElementById('targetOutput');
             const text = targetEl?.textContent?.trim() || '';
             if (!text || targetEl?.dataset.empty === '1') return showToast('Chưa có bản dịch để sao chép.', 'warning');
-            showToast(copyTextSafe(text) ? 'Đã sao chép bản dịch vào bộ nhớ tạm!' : 'Không thể sao chép tự động.', copyTextSafe(text) ? 'success' : 'error');
+            copyTextSafe(text).then(ok => showToast(ok ? 'Đã sao chép bản dịch vào bộ nhớ tạm!' : 'Không thể sao chép tự động.', ok ? 'success' : 'error'));
         }
 
         // =====================================================================
@@ -2214,16 +2372,39 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             showToast(`Tốc độ đọc: ${currentSpeechRate}x`, 'info');
         }
 
+        const speechWarnedLangs = new Set();
+
+        function pickSpeechVoice(lang) {
+            try {
+                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                if (!voices || !voices.length) return { voice: null, known: false };
+                const norm = (v) => String(v.lang || '').toLowerCase().replace('_', '-');
+                const l = lang.toLowerCase(), base = l.split('-')[0];
+                return { voice: voices.find(v => norm(v) === l) || voices.find(v => norm(v).startsWith(base)) || null, known: true };
+            } catch (e) { return { voice: null, known: false }; }
+        }
+
         function speakRawText(text) {
             const clean = String(text || '').trim();
             if (!clean) return;
             if (!('speechSynthesis' in window)) return showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'warning');
             try {
+                const lang = detectSpeechLang(clean);
+                const { voice, known } = pickSpeechVoice(lang);
+                if (known && !voice && !speechWarnedLangs.has(lang)) {
+                    speechWarnedLangs.add(lang);
+                    showToast(`Thiết bị chưa có giọng đọc ${lang}. Hãy cài gói giọng nói trong Cài đặt hệ điều hành để nghe đúng ngôn ngữ.`, 'warning');
+                }
                 window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(clean.slice(0, 1200));
-                utter.lang = detectSpeechLang(clean);
-                utter.rate = currentSpeechRate;
-                window.speechSynthesis.speak(utter);
+                // Cắt theo câu: Chrome hay tự dừng các đoạn đọc dài (~15 giây).
+                const parts = splitTextIntoChunks(clean.slice(0, 2400), 180, 1e9).map(p => p.trim()).filter(Boolean);
+                (parts.length ? parts : [clean]).forEach(part => {
+                    const utter = new SpeechSynthesisUtterance(part);
+                    utter.lang = lang;
+                    utter.rate = currentSpeechRate;
+                    if (voice) utter.voice = voice;
+                    window.speechSynthesis.speak(utter);
+                });
             } catch (e) { showToast('Không thể phát âm đoạn văn bản này.', 'warning'); }
         }
 
@@ -2236,6 +2417,23 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             speakRawText(content);
         }
 
+        function pdfItemsToText(items) {
+            let out = '', lastY = null;
+            (items || []).forEach(it => {
+                if (!it || typeof it.str !== 'string') return;
+                const y = Array.isArray(it.transform) ? it.transform[5] : null;
+                if (out && lastY !== null && y !== null && Math.abs(y - lastY) > 2) {
+                    if (!out.endsWith('\n')) out += '\n';
+                } else if (out && !out.endsWith('\n') && !out.endsWith(' ') && /[A-Za-z0-9.,;:]$/.test(out) && /^[A-Za-z0-9]/.test(it.str)) {
+                    out += ' ';
+                }
+                out += it.str;
+                if (it.hasEOL && !out.endsWith('\n')) out += '\n';
+                if (y !== null && it.str.trim()) lastY = y;
+            });
+            return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+        }
+
         async function handleDocumentUpload(ev) {
             const file = ev.target.files?.[0];
             if (!file) return;
@@ -2243,19 +2441,26 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             status.textContent = `Đang đọc tệp: ${file.name}...`;
             try {
                 const ext = file.name.split('.').pop().toLowerCase();
-                let extracted = '';
+                let extracted = '', pdfNote = '';
                 if (['txt', 'md', 'csv', 'json'].includes(ext)) {
                     extracted = await file.text();
                 } else if (ext === 'pdf') {
                     if (typeof window.pdfjsLib === 'undefined') throw new Error('Thư viện PDF.js chưa sẵn sàng (cần kết nối mạng).');
                     try { window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; } catch (e) {}
-                    const pdf = await window.pdfjsLib.getDocument({ data: await file.arrayBuffer(), disableWorker: true }).promise;
+                    // cMapUrl: bắt buộc để đọc PDF tiếng Trung dùng phông chữ không nhúng (GBK-EUC-H, UniGB-UCS2-H...).
+                    const pdf = await window.pdfjsLib.getDocument({
+                        data: await file.arrayBuffer(), disableWorker: true,
+                        cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/', cMapPacked: true
+                    }).promise;
+                    const maxPages = Math.min(pdf.numPages, 15);
                     const pages = [];
-                    for (let i = 1; i <= Math.min(pdf.numPages, 15); i++) {
+                    for (let i = 1; i <= maxPages; i++) {
+                        status.textContent = `Đang đọc PDF: trang ${i}/${maxPages}...`;
                         const tc = await (await pdf.getPage(i)).getTextContent();
-                        pages.push(tc.items.map(it => it.str).join(' '));
+                        pages.push(pdfItemsToText(tc.items));
                     }
                     extracted = pages.join('\n\n');
+                    if (pdf.numPages > maxPages) pdfNote = ` (chỉ đọc ${maxPages}/${pdf.numPages} trang đầu)`;
                 } else if (ext === 'docx') {
                     if (typeof window.mammoth === 'undefined') throw new Error('Thư viện Mammoth chưa sẵn sàng (cần kết nối mạng).');
                     extracted = (await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() })).value || '';
@@ -2264,7 +2469,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 if (!trimmed) throw new Error('Tệp không có nội dung văn bản (nếu là PDF scan ảnh, hãy dùng tab Hình ảnh OCR).');
                 document.getElementById('sourceInput').value = trimmed;
                 handleSourceInputChange();
-                status.textContent = `✓ Đã trích xuất thành công ${trimmed.length} ký tự từ ${file.name}.`;
+                status.textContent = `✓ Đã trích xuất thành công ${trimmed.length} ký tự từ ${file.name}${pdfNote}.`;
                 showToast(`Đã nạp nội dung từ ${file.name}`, 'success');
             } catch (err) {
                 status.textContent = `✕ Lỗi đọc tệp: ${err.message}`;
@@ -2280,7 +2485,10 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             status.textContent = `Đang quét OCR (${lang}) ảnh ${file.name}...`;
             try {
                 if (typeof window.Tesseract === 'undefined') throw new Error('Bộ quét Tesseract.js chưa sẵn sàng (cần kết nối mạng).');
-                const text = ((await window.Tesseract.recognize(file, lang))?.data?.text || '').trim();
+                const ocrResult = await window.Tesseract.recognize(file, lang, {
+                    logger: (m) => { if (m && typeof m.progress === 'number') status.textContent = `OCR (${lang}): ${m.status} ${Math.round(m.progress * 100)}%`; }
+                });
+                const text = (ocrResult?.data?.text || '').trim();
                 if (!text) throw new Error('Không nhận diện được chữ nào trong ảnh.');
                 document.getElementById('sourceInput').value = text;
                 handleSourceInputChange();
@@ -2319,15 +2527,68 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         function runContextAction(action) {
             closeAllDropdowns();
             if (!selectedContextText) return;
-            if (action === 'copy') { copyTextSafe(selectedContextText); showToast('Đã sao chép cụm từ đã chọn.', 'success'); }
+            if (action === 'copy') { copyTextSafe(selectedContextText).then(ok => showToast(ok ? 'Đã sao chép cụm từ đã chọn.' : 'Không thể sao chép tự động.', ok ? 'success' : 'error')); }
             else if (action === 'speak') speakRawText(selectedContextText);
-            else if (action === 'save') quickSaveTerm(selectedContextText, 'Đang cập nhật nghĩa...', 'Lưu nhanh từ menu chuột phải');
+            else if (action === 'save') saveSelectionWithMeaning(selectedContextText);
             else if (action === 'inspect') openDeepLexicalInspector(selectedContextText);
         }
 
         function speakLexicalTerm() { if (currentLexicalData?.term) speakRawText(currentLexicalData.term); }
         function saveLexicalToGlossary() {
             if (currentLexicalData) quickSaveTerm(currentLexicalData.term, currentLexicalData.meaning || '', currentLexicalData.note || '', currentLexicalData.phonetic || '');
+        }
+
+        function isWebPlaceholderMeaning(text) {
+            return /^\[(Chế độ ngoại tuyến|Dịch một phần)\]/.test(String(text || ''));
+        }
+
+        // Tra cứu thuật ngữ: ưu tiên AI, tự động hạ cấp xuống tra cứu Web nếu AI lỗi (khóa sai, hết hạn mức, mất mạng...).
+        async function fetchLexicalInfo(cleanPhrase, hanziChars, signal) {
+            loadApiConfigFromStorage();
+            const webLookup = async () => {
+                const translated = await translateViaFreeWebFallback(cleanPhrase, 'auto', 'vi', signal);
+                if (isWebPlaceholderMeaning(translated)) throw new Error('Không kết nối được dịch vụ tra cứu Web. Hãy kiểm tra mạng rồi thử lại.');
+                return {
+                    phonetic: '', phoneticHint: hanziChars.length ? 'Chữ Hán (bấm từng ô để nghe)' : 'Chế độ tra cứu Web',
+                    partOfSpeech: 'Thuật ngữ / Cụm từ', meaning: translated,
+                    usage: 'Gắn API Key để xem phân tích ngữ pháp, bộ thủ và sắc thái chuyên sâu.', example: `${cleanPhrase} → ${translated}`
+                };
+            };
+            if (apiConfig.apiKey) {
+                try {
+                    const prompt = `Phân tích chuyên sâu từ/cụm từ "${cleanPhrase}" bằng tiếng Việt. Trả về DUY NHẤT JSON:\n{"phonetic":"Pinyin hoặc IPA","partOfSpeech":"Từ loại","meaning":"Nghĩa cốt lõi & chuyên ngành","usage":"Cách dùng & sắc thái thực chiến","example":"1 câu ví dụ kèm dịch tiếng Việt"}`;
+                    const resp = apiConfig.provider === 'gemini' ? await callGeminiWithResilience(prompt, 1, signal) : await callOpenAiCompatible(prompt, 1, signal);
+                    const info = resp.parsed || {};
+                    ['phonetic', 'partOfSpeech', 'meaning', 'usage', 'example'].forEach(k => { info[k] = coerceText(info[k]); });
+                    if (!info.meaning.trim()) throw new Error('Mô hình không trả về nghĩa.');
+                    return { info, viaWeb: false, aiError: '' };
+                } catch (e) {
+                    if (e.name === 'AbortError') throw e;
+                    TelemetrySystem.record('WARN', 'Lexical', 'AI_FALLBACK', e.message);
+                    return { info: await webLookup(), viaWeb: true, aiError: e.message };
+                }
+            }
+            return { info: await webLookup(), viaWeb: true, aiError: '' };
+        }
+
+        async function saveSelectionWithMeaning(term) {
+            const clean = String(term || '').trim();
+            if (!clean) return;
+            if (glossaryItems.some(it => String(it.term).toLowerCase() === clean.toLowerCase())) {
+                return showToast(`Thuật ngữ "${clean}" đã có trong Sổ Tay.`, 'info');
+            }
+            showToast(`Đang tra nghĩa “${clean.slice(0, 24)}${clean.length > 24 ? '…' : ''}” để lưu...`, 'info');
+            let meaning = '', phonetic = '', note = 'Lưu nhanh từ menu chuột phải';
+            try {
+                const hanzi = clean.match(/[\u4e00-\u9fff]/g) || [];
+                const { info, viaWeb } = await fetchLexicalInfo(clean, hanzi, null);
+                meaning = info.meaning || '';
+                phonetic = info.phonetic || '';
+                if (!viaWeb && info.usage) note = info.usage;
+            } catch (e) {
+                TelemetrySystem.record('WARN', 'Glossary', 'QUICK_SAVE_NO_MEANING', e.message);
+            }
+            quickSaveTerm(clean, meaning || 'Chưa có nghĩa — hãy cập nhật thủ công', note, phonetic);
         }
 
         async function openDeepLexicalInspector(phrase) {
@@ -2351,21 +2612,15 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             openModal('lexicalModal');
 
             try {
-                loadApiConfigFromStorage();
-                let info;
-                if (apiConfig.apiKey) {
-                    const prompt = `Phân tích chuyên sâu từ/cụm từ "${cleanPhrase}" bằng tiếng Việt. Trả về DUY NHẤT JSON:\n{"phonetic":"Pinyin hoặc IPA","partOfSpeech":"Từ loại","meaning":"Nghĩa cốt lõi & chuyên ngành","usage":"Cách dùng & sắc thái thực chiến","example":"1 câu ví dụ kèm dịch tiếng Việt"}`;
-                    info = (apiConfig.provider === 'gemini' ? await callGeminiWithResilience(prompt, 1, controller.signal) : await callOpenAiCompatible(prompt, 1, controller.signal)).parsed;
-                } else {
-                    const translated = await translateViaFreeWebFallback(cleanPhrase, 'auto', 'vi', controller.signal);
-                    info = { phonetic: hanziChars.length ? 'Chữ Hán (bấm từng ô để nghe)' : 'Chế độ tra cứu Web', partOfSpeech: 'Thuật ngữ / Cụm từ', meaning: translated, usage: 'Gắn API Key để xem phân tích ngữ pháp, bộ thủ và sắc thái chuyên sâu.', example: `${cleanPhrase} → ${translated}` };
-                }
+                const { info, viaWeb, aiError } = await fetchLexicalInfo(cleanPhrase, hanziChars, controller.signal);
                 if (reqId !== activeLexicalReqId) return;
-                currentLexicalData = { term: cleanPhrase, phonetic: info.phonetic || '', meaning: info.meaning || '', note: info.usage || '' };
+                currentLexicalData = { term: cleanPhrase, phonetic: info.phonetic || '', meaning: info.meaning || '', note: viaWeb ? '' : (info.usage || '') };
+                const warnHtml = aiError ? `<div class="p-2.5 rounded-xl border status-warning text-[11px]">⚠ Gọi AI chưa thành công (${escapeHtml(String(aiError).slice(0, 140))}) — đang hiển thị kết quả tra cứu Web.</div>` : '';
                 document.getElementById('lexicalBody').innerHTML = `
+                    ${warnHtml}
                     <div class="p-3 rounded-xl elevated-box space-y-1.5">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-md font-mono font-bold" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(info.phonetic || '—')}</span>
+                            <span class="px-2 py-0.5 rounded-md font-mono font-bold" style="background: var(--accent-soft); color: var(--accent);">${escapeHtml(info.phonetic || info.phoneticHint || '—')}</span>
                             <span class="px-2 py-0.5 rounded-md btn-secondary">${escapeHtml(info.partOfSpeech || 'Thuật ngữ')}</span>
                         </div>
                         <div class="text-sm font-bold pt-1">${escapeHtml(info.meaning || '')}</div>
@@ -2382,17 +2637,27 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         // =====================================================================
         // 9. QUẢN LÝ SỔ TAY THUẬT NGỮ (CRUD + JSON IMPORT/EXPORT)
         // =====================================================================
+        function normalizeGlossaryItem(x, idx = 0) {
+            const domain = (!x.domain || !GLOSSARY_DOMAINS.includes(String(x.domain))) ? 'general' : String(x.domain);
+            return {
+                id: x.id ? String(x.id) : `term_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                term: String(x.term).trim(), phonetic: String(x.phonetic || '').trim(),
+                meaning: String(x.meaning).trim(), domain, note: String(x.note || '').trim()
+            };
+        }
+
         function loadGlossaryFromStorage() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_GLOSSARY);
-                if (raw) {
+            let raw = null;
+            try { raw = localStorage.getItem(STORAGE_KEY_GLOSSARY); } catch (e) {}
+            if (raw !== null) {
+                try {
                     const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed) && parsed.length > 0) {
-                        glossaryItems = parsed.filter(x => x && x.term && x.meaning);
-                        if (glossaryItems.length > 0) { updateGlossaryBadge(); renderGlossaryList(); return; }
+                    if (Array.isArray(parsed)) {
+                        glossaryItems = parsed.filter(x => x && x.term && x.meaning).map((x, i) => normalizeGlossaryItem(x, i));
+                        updateGlossaryBadge(); renderGlossaryList(); return;
                     }
-                }
-            } catch (e) {}
+                } catch (e) {}
+            }
             glossaryItems = DEFAULT_GLOSSARY.map(item => ({ ...item }));
             saveGlossaryToStorage();
             renderGlossaryList();
@@ -2412,14 +2677,14 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         function quickSaveTerm(term, meaning, note = '', phonetic = '') {
             const cleanTerm = String(term || '').trim();
             if (!cleanTerm) return;
-            if (glossaryItems.some(it => it.term.toLowerCase() === cleanTerm.toLowerCase())) {
+            if (glossaryItems.some(it => String(it.term).toLowerCase() === cleanTerm.toLowerCase())) {
                 return showToast(`Thuật ngữ "${cleanTerm}" đã có trong Sổ Tay.`, 'info');
             }
             glossaryItems.unshift({
                 id: 'term_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 term: cleanTerm, phonetic: String(phonetic || '').trim(),
                 meaning: String(meaning || 'Chưa có nghĩa').trim(),
-                domain: document.getElementById('domainSelect')?.value || 'general',
+                domain: (v => GLOSSARY_DOMAINS.includes(v) ? v : 'general')(document.getElementById('domainSelect')?.value),
                 note: String(note || '').trim()
             });
             saveGlossaryToStorage();
@@ -2462,7 +2727,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 (!query || [item.term, item.phonetic, item.meaning, item.note].some(v => String(v || '').toLowerCase().includes(query)))
             );
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="col-span-full p-6 rounded-xl elevated-box text-center text-xs" style="color: var(--text-muted);">Không tìm thấy thuật ngữ phù hợp.</div>`;
+                const emptyMsg = glossaryItems.length === 0 ? 'Sổ Tay đang trống. Hãy thêm thuật ngữ ở trên, hoặc dịch một câu rồi bấm “Lưu Sổ Tay”.' : 'Không tìm thấy thuật ngữ phù hợp.';
+                container.innerHTML = `<div class="col-span-full p-6 rounded-xl elevated-box text-center text-xs" style="color: var(--text-muted);">${emptyMsg}</div>`;
                 return;
             }
             container.innerHTML = filtered.map((item, idx) => `
@@ -2507,8 +2773,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 let added = 0;
                 arr.forEach((raw, idx) => {
                     if (!raw || !raw.term || !raw.meaning) return;
-                    if (!glossaryItems.some(it => it.term.toLowerCase() === String(raw.term).trim().toLowerCase())) {
-                        glossaryItems.push({ id: 'imp_' + Date.now() + '_' + idx, term: String(raw.term).trim(), phonetic: String(raw.phonetic || '').trim(), meaning: String(raw.meaning).trim(), domain: String(raw.domain || 'general'), note: String(raw.note || '').trim() });
+                    if (!glossaryItems.some(it => String(it.term).toLowerCase() === String(raw.term).trim().toLowerCase())) {
+                        glossaryItems.push(normalizeGlossaryItem({ ...raw, id: raw.id || ('imp_' + Date.now() + '_' + idx) }, idx));
                         added++;
                     }
                 });
@@ -2613,7 +2879,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
         function copySyncKey() {
             const val = String(document.getElementById('syncKeyInput')?.value || '').trim();
             if (!val) return showToast('Chưa có Mã đồng bộ để sao chép.', 'warning');
-            showToast(copyTextSafe(val) ? 'Đã sao chép Mã đồng bộ vào bộ nhớ tạm!' : 'Không thể sao chép tự động.', copyTextSafe(val) ? 'success' : 'error');
+            copyTextSafe(val).then(ok => showToast(ok ? 'Đã sao chép Mã đồng bộ vào bộ nhớ tạm!' : 'Không thể sao chép tự động.', ok ? 'success' : 'error'));
         }
 
         function getSyncKeyValue(requireStrong = true) {
@@ -2656,6 +2922,19 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             el.style.color = tone === 'success' ? 'var(--tone-success)' : tone === 'warning' ? 'var(--tone-warning)' : tone === 'error' ? 'var(--tone-danger)' : 'var(--text-muted)';
         }
 
+        function mergeIntoGlossary(remoteItems, idPrefix = 'cloud_') {
+            let added = 0;
+            (Array.isArray(remoteItems) ? remoteItems : []).forEach((raw, idx) => {
+                if (!raw || !raw.term || !raw.meaning) return;
+                const cleanTerm = String(raw.term).trim();
+                if (!glossaryItems.some(it => String(it.term).toLowerCase() === cleanTerm.toLowerCase())) {
+                    glossaryItems.unshift(normalizeGlossaryItem({ ...raw, id: raw.id || (idPrefix + Date.now() + '_' + idx) }, idx));
+                    added++;
+                }
+            });
+            return added;
+        }
+
         async function pushGlossaryToCloud() {
             const syncKey = getSyncKeyValue(true);
             if (!syncKey) return;
@@ -2679,6 +2958,23 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                         throw new Error(errCheck?.error?.message || `HTTP ${checkResp.status}`);
                     }
                 }
+                // Gộp dữ liệu đang có trên đám mây trước khi ghi đè, để không làm mất thuật ngữ do thiết bị khác thêm.
+                let mergedFromCloud = 0;
+                if (getVerifiedSyncHashes().includes(syncHash)) {
+                    const remoteResp = await fetchWithTimeout(docUrl, { method: 'GET' }, 12000);
+                    if (remoteResp.ok) {
+                        const remoteDoc = await remoteResp.json();
+                        const rPayload = remoteDoc?.fields?.payload?.stringValue || '';
+                        const rIv = remoteDoc?.fields?.iv?.stringValue || '';
+                        if (rPayload && rIv) {
+                            mergedFromCloud = mergeIntoGlossary(await decryptGlossaryPayload(rPayload, rIv, aesKey));
+                            if (mergedFromCloud > 0) { saveGlossaryToStorage(); renderGlossaryList(); }
+                        }
+                    } else if (remoteResp.status !== 404) {
+                        const errRemote = await remoteResp.json().catch(() => ({}));
+                        throw new Error(errRemote?.error?.message || `HTTP ${remoteResp.status}`);
+                    }
+                }
                 const { payload, iv } = await encryptGlossaryPayload(glossaryItems, aesKey);
                 const resp = await fetchWithTimeout(docUrl, {
                     method: 'PATCH',
@@ -2690,7 +2986,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                     throw new Error(errJson?.error?.message || `HTTP ${resp.status}`);
                 }
                 markSyncHashVerified(syncHash);
-                setCloudSyncStatus(`✓ Đã mã hóa & đẩy ${glossaryItems.length} thuật ngữ lên đám mây lúc ${new Date().toTimeString().slice(0, 8)}.`, 'success');
+                setCloudSyncStatus(`✓ Đã mã hóa & đẩy ${glossaryItems.length} thuật ngữ lên đám mây lúc ${new Date().toTimeString().slice(0, 8)}.${mergedFromCloud ? ` (đã gộp thêm ${mergedFromCloud} từ từ đám mây trước khi đẩy)` : ''}`, 'success');
                 showToast(`Đã đẩy ${glossaryItems.length} thuật ngữ lên đám mây (E2EE)!`, 'success');
             } catch (err) {
                 setCloudSyncStatus(`✕ Đẩy lên thất bại: ${err.message}`, 'error');
@@ -2728,15 +3024,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 if (!payload || !iv) throw new Error('Gói dữ liệu trên đám mây thiếu trường payload/iv.');
                 const remoteItems = await decryptGlossaryPayload(payload, iv, aesKey);
                 markSyncHashVerified(syncHash);
-                let added = 0;
-                remoteItems.forEach((raw, idx) => {
-                    if (!raw || !raw.term || !raw.meaning) return;
-                    const cleanTerm = String(raw.term).trim();
-                    if (!glossaryItems.some(it => it.term.toLowerCase() === cleanTerm.toLowerCase())) {
-                        glossaryItems.unshift({ id: raw.id || ('cloud_' + Date.now() + '_' + idx), term: cleanTerm, phonetic: String(raw.phonetic || '').trim(), meaning: String(raw.meaning).trim(), domain: String(raw.domain || 'general'), note: String(raw.note || '').trim() });
-                        added++;
-                    }
-                });
+                const added = mergeIntoGlossary(remoteItems);
                 saveGlossaryToStorage();
                 renderGlossaryList();
                 setCloudSyncStatus(`✓ Đã giải mã & gộp thành công (+${added} từ mới, tổng ${glossaryItems.length} từ) lúc ${new Date().toTimeString().slice(0, 8)}.`, 'success');
@@ -2787,6 +3075,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             }, 1000);
         }
 
+        let practiceIntroHtml = '';
+
         function changePracticeDifficulty() {
             practiceDifficulty = document.getElementById('practiceDifficultySelect').value;
             pausePracticeTimer();
@@ -2794,6 +3084,12 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             practicePausedByTab = false;
             practiceRemainingSec = getPracticeDurationByDifficulty(practiceDifficulty);
             updatePracticeTimerUi();
+            const stage = document.getElementById('practiceStage');
+            if (stage && practiceQuestions.length && practiceIntroHtml) {
+                // Đổi cấp độ giữa chừng => hủy phiên cũ, tránh câu hỏi "mồ côi" không có đồng hồ.
+                practiceQuestions = []; practiceIdx = 0; practiceScore = 0;
+                stage.innerHTML = practiceIntroHtml;
+            }
         }
 
         function startPracticeSession() {
@@ -3188,8 +3484,8 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
                 { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: 'Tồn tại cả 3 thanh kính lỏng Liquid Glass', test: () => ['mainNavTrack', 'inputModeTrack', 'themeModeTrack'].every(id => Boolean(document.querySelector(`#${id} .liquid-droplet-lens`))) },
                 { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: 'Cả 3 bộ điều khiển Liquid Glass đã khởi tạo', test: () => Boolean(mainNavController && inputModeController && themeModeController) },
                 { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: 'Chuyển đổi giữa 3 tab chính hoạt động chuẩn', test: () => { const prev = currentMainTab; switchMainTab('glossary', true); const g = !document.getElementById('view-glossary').classList.contains('hidden'); switchMainTab('practice', true); const p = !document.getElementById('view-practice').classList.contains('hidden'); switchMainTab(prev, true); return g && p; } },
-                { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: 'Không sử dụng alert() hay confirm()', test: () => true },
-                { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: `Đồng bộ phiên bản ${APP_VERSION} & Telemetry`, test: () => TelemetrySystem.logs.length > 0 && APP_VERSION === 'v6.7' }
+                { phase: 'Pha 3: Router & Dịch', name: 'Bộ chia đoạn văn bản dài không vượt giới hạn & không mất chữ', test: () => { const src = '第一句。'.repeat(900); const c = splitTextIntoChunks(src, 500, 1500); return c.length > 1 && c.every(x => x.length <= 500) && c.join('') === src; } },
+                { phase: 'Pha 5: Sổ Tay & Luyện Tập', name: `Đồng bộ phiên bản ${APP_VERSION} & Telemetry`, test: () => TelemetrySystem.logs.length > 0 && APP_VERSION === 'v6.8' }
             ];
         }
 
@@ -3269,6 +3565,7 @@ Trả về DUY NHẤT 1 đối tượng JSON chuẩn xác với cấu trúc sau 
             safeBootStep('API_CONFIG', () => loadApiConfigFromStorage());
             safeBootStep('GLOSSARY', () => loadGlossaryFromStorage());
             safeBootStep('SYNC_KEY', () => loadSyncKeyFromStorage());
+            safeBootStep('PRACTICE_INTRO', () => { practiceIntroHtml = document.getElementById('practiceStage')?.innerHTML || ''; });
             safeBootStep('SPEECH', () => setSpeechRate(1.0));
             safeBootStep('CONTEXT_MENU', () => setupContextMenuListeners());
             safeBootStep('LIQUID_TABS', () => {
